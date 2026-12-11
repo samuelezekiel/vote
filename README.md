@@ -1,7 +1,18 @@
-# vote.samkiel.dev
+# vote
 
-Campaign website for samkiel, Software Director, NACOS OAU.
+samkiel for Software Director, NACOS OAU.
 
-Static site. Deploy the folder as-is on Vercel, Netlify or Cloudflare Pages, then point `vote.samkiel.dev` to the deployment.
+Campaign website for vote.samkiel.dev. Built with Next.js App Router and TypeScript.
 
-Draft manifesto pillars are in `index.html`. Slogan working title: software with intention.
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Deploy
+
+Deploy on Vercel, then point vote.samkiel.dev at the project.
+
+Campaign website. Not an official NACOS or OAU page.
