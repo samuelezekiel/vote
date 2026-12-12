@@ -282,7 +282,8 @@ export default function Home() {
           <h2 className="reveal-words">deploy samkiel.</h2>
           <p>Vote samkiel for Software Director, NACOS OAU. Election date to be announced, expected December 2026.</p>
           <div className="cta">
-            <a className="btn" href="mailto:hello@samkiel.dev">hello@samkiel.dev</a>
+            <a className="btn" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2">join the WhatsApp group</a>
+            <a className="btn ghost" href="mailto:hello@samkiel.dev">hello@samkiel.dev</a>
             <a className="btn ghost" href="https://samkiel.dev">samkiel.dev</a>
           </div>
         </section>
