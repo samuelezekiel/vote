@@ -21,7 +21,7 @@ const proof = [
   ["Axile", "Lead Frontend Engineer at Axile, a live event ticketing platform."],
   ["GDG OAU", "Lead community manager for the OAU developer community."],
   ["AWS SBG OAU", "Co-Lead of the AWS Student Builder Group at OAU."],
-  ["Cowrywise OAU + D3V++", "Former Tech Lead at Cowrywise OAU. Co-founder of D3V++, a developer community at OAU."],
+  ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. Co-founder of D3V++, a developer community at OAU."],
 ];
 
 const roadmap = [
