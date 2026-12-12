@@ -303,8 +303,7 @@ export default function Home() {
         <section className="hero">
           <p className="hero-kicker">&gt; new build incoming</p>
           <div className="hero-stage">
-            <div className="hero-anticiwait" aria-hidden="true">ANTICIWAIT</div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-silhouette" src="/silhouette.svg" alt="" />
             <pre className="hero-code" aria-hidden="true">{"const samkiel = builder();\nwhile (true) { build(); }\n// for every Nacosite\ndeploy(soon);"}</pre>
             {/* eslint-disable-next-line @next/next/no-img-element */}
