@@ -40,6 +40,30 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef<{ ctx: AudioContext; gain: GainNode } | null>(null);
 
+  const whoosh = () => {
+    try {
+      const ctx = audioRef.current?.ctx ?? new AudioContext();
+      ctx.resume();
+      const dur = 0.55;
+      const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 1.2;
+      filter.frequency.setValueAtTime(400, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(3800, ctx.currentTime + dur * 0.7);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + dur * 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      src.connect(filter).connect(gain).connect(ctx.destination);
+      src.start();
+    } catch {}
+  };
+
   const toggleSound = () => {
     if (!audioRef.current) {
       const ctx = new AudioContext();
@@ -110,7 +134,8 @@ export default function Home() {
       // preloader
       gsap.timeline()
         .fromTo(".preloader-mark", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5 })
-        .to(".preloader", { yPercent: -100, duration: 0.7, ease: "power4.inOut", delay: 0.45 })
+        .call(whoosh)
+        .to(".preloader", { yPercent: -100, duration: 0.7, ease: "power4.inOut" })
         .set(".preloader", { display: "none" });
 
       if (reduced) return;
