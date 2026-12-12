@@ -26,7 +26,7 @@ const proof = [
   ["NACOS OAU website", "I lead the backend team behind the current NACOS OAU website. The one you already use."],
   ["SAMKIEL", "My own company, started in 2023. Zox, our WhatsApp AI assistant, came out of the studio."],
   ["Axile", "I build the frontend for a live event ticketing platform. Real users, real deadlines."],
-  ["GDG OAU", "I run community for GDG OAU and grew the channel past 600 members in about four weeks."],
+  ["GDG OAU", "I run community for GDG OAU, the developer community here in OAU."],
   ["AWS SBG OAU", "Co-leading the AWS student builder community here in OAU."],
   ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. I also co-founded D3V++ for developers in this faculty."],
 ];
