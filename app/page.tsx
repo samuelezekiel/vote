@@ -37,6 +37,7 @@ const faqs = [
 
 export default function Home() {
   const [sound, setSound] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef<{ ctx: AudioContext; gain: GainNode } | null>(null);
 
   const toggleSound = () => {
@@ -115,7 +116,7 @@ export default function Home() {
       gsap.utils.toArray<HTMLElement>(".stack-card").forEach((card, i, cards) => {
         if (i === cards.length - 1) return;
         gsap.to(card, {
-          scale: 0.92, rotate: i % 2 ? 1.2 : -1.2, filter: "brightness(0.72)", ease: "none",
+          scale: 0.96, rotate: i % 2 ? 0.6 : -0.6, ease: "none",
           scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top+=120", scrub: 1 },
         });
       });
@@ -185,12 +186,13 @@ export default function Home() {
           <img src="/nacos.svg" alt="Nigeria Association of Computing Students" />
           <span>samkiel</span>
         </a>
-        <nav>
+        <nav className={menuOpen ? "open" : ""}>
           <a href="#manifesto">manifesto</a>
           <a href="#proof">proof</a>
           <a href="#roadmap">100 days</a>
           <a href="#join">join</a>
         </nav>
+        <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation menu" aria-expanded={menuOpen}>☰</button>
         <button className="sound" onClick={toggleSound} aria-pressed={sound} aria-label="Toggle ambient music">
           <span className={sound ? "bars on" : "bars"}><i /><i /><i /><i /></span>
         </button>
