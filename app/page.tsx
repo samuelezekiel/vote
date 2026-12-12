@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { AUTUMN, CLICK } from "./audio-data";
 
 const manifesto = [
   ["01", "a NACOS platform that works", "One reliable place for announcements, events and student resources. Fast pages, clear information, fewer broken links. Where dues or results need executive approval, I will push for it openly and publish the status."],
@@ -39,6 +40,7 @@ export default function Home() {
   const [sound, setSound] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef<{ ctx: AudioContext; gain: GainNode } | null>(null);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
 
   const whoosh = () => {
     try {
@@ -65,57 +67,36 @@ export default function Home() {
   };
 
   const toggleSound = () => {
+    if (!musicRef.current) {
+      const music = new Audio(AUTUMN);
+      music.loop = true;
+      music.volume = 0.55;
+      musicRef.current = music;
+    }
     if (!audioRef.current) {
       const ctx = new AudioContext();
       const gain = ctx.createGain();
-      gain.gain.value = 0;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 900;
-      gain.connect(filter).connect(ctx.destination);
-      // soft ambient pad, generated live, no audio file needed
-      [196, 246.94, 293.66, 392].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        osc.type = i % 2 ? "triangle" : "sine";
-        osc.frequency.value = freq;
-        const g = ctx.createGain();
-        g.gain.value = 0.05;
-        const lfo = ctx.createOscillator();
-        lfo.frequency.value = 0.07 + i * 0.03;
-        const lfoGain = ctx.createGain();
-        lfoGain.gain.value = 0.025;
-        lfo.connect(lfoGain).connect(g.gain);
-        osc.connect(g).connect(gain);
-        osc.start();
-        lfo.start();
-      });
+      gain.connect(ctx.destination);
       audioRef.current = { ctx, gain };
     }
-    const { ctx, gain } = audioRef.current;
-    ctx.resume();
-    const next = !sound;
-    gain.gain.linearRampToValueAtTime(next ? 0.6 : 0, ctx.currentTime + 1.2);
-    setSound(next);
+    audioRef.current.ctx.resume();
+    const music = musicRef.current;
+    if (music.paused) {
+      music.play().then(() => setSound(true)).catch(() => setSound(false));
+    } else {
+      music.pause();
+      setSound(false);
+    }
   };
 
-  // soft click on every button and link, Tekcify style
+  // Tekcify click sound on every button and link
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (!target.closest("button, a")) return;
-      const a = audioRef.current;
-      if (!a || a.ctx.state !== "running") return;
-      const ctx = a.ctx;
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(880, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.07);
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.18, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.1);
+      const click = new Audio(CLICK);
+      click.volume = 0.7;
+      click.play().catch(() => {});
     };
     window.addEventListener("click", onClick);
     return () => window.removeEventListener("click", onClick);
@@ -126,22 +107,11 @@ export default function Home() {
     let last = 0;
     let lastY = window.scrollY;
     const click = () => {
-      const a = audioRef.current;
-      if (!a || a.ctx.state !== "running") return;
-      const ctx = a.ctx;
-      const dur = 0.03;
-      const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-      const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "highpass";
-      filter.frequency.value = 1800;
-      const gain = ctx.createGain();
-      gain.gain.value = 0.12;
-      src.connect(filter).connect(gain).connect(ctx.destination);
-      src.start();
+      if (!musicRef.current || musicRef.current.paused) return;
+      const tick = new Audio(CLICK);
+      tick.volume = 0.25;
+      tick.play().catch(() => {});
+      return;
     };
     const onScroll = () => {
       const el = document.getElementById("manifesto");
@@ -160,25 +130,16 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // autoplay ambient song: browsers block unmuted autoplay, so keep
-  // trying on every interaction until the audio context is running
+  // autoplay: browsers block sound until first interaction, so start
+  // the song on the first tap, click, scroll or key press anywhere
   useEffect(() => {
-    const events = ["pointerdown", "touchstart", "keydown", "scroll", "wheel", "click"] as const;
+    const events = ["pointerdown", "touchstart", "keydown", "wheel", "click"] as const;
     const cleanup = () => events.forEach((e) => window.removeEventListener(e, start));
     const start = () => {
-      if (!audioRef.current) toggleSound();
-      const a = audioRef.current;
-      if (a) {
-        a.ctx.resume();
-        if (a.ctx.state === "running") {
-          a.gain.gain.linearRampToValueAtTime(0.6, a.ctx.currentTime + 1.2);
-          setSound(true);
-          cleanup();
-        }
-      }
+      if (!musicRef.current || musicRef.current.paused) toggleSound();
+      if (musicRef.current && !musicRef.current.paused) cleanup();
     };
     events.forEach((e) => window.addEventListener(e, start, { passive: true }));
-    start();
     return cleanup;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
