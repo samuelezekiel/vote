@@ -74,20 +74,25 @@ export default function Home() {
     setSound(next);
   };
 
-  // autoplay ambient song: browsers block unmuted autoplay, so start on
-  // load attempt and on the first interaction of any kind
+  // autoplay ambient song: browsers block unmuted autoplay, so keep
+  // trying on every interaction until the audio context is running
   useEffect(() => {
-    const start = () => { if (!audioRef.current) toggleSound(); cleanup(); };
-    const cleanup = () => {
-      window.removeEventListener("pointerdown", start);
-      window.removeEventListener("touchstart", start);
-      window.removeEventListener("keydown", start);
-      window.removeEventListener("scroll", start);
+    const events = ["pointerdown", "touchstart", "keydown", "scroll", "wheel", "click"] as const;
+    const cleanup = () => events.forEach((e) => window.removeEventListener(e, start));
+    const start = () => {
+      if (!audioRef.current) toggleSound();
+      const a = audioRef.current;
+      if (a) {
+        a.ctx.resume();
+        if (a.ctx.state === "running") {
+          a.gain.gain.linearRampToValueAtTime(0.6, a.ctx.currentTime + 1.2);
+          setSound(true);
+          cleanup();
+        }
+      }
     };
-    window.addEventListener("pointerdown", start);
-    window.addEventListener("touchstart", start, { passive: true });
-    window.addEventListener("keydown", start);
-    window.addEventListener("scroll", start, { passive: true });
+    events.forEach((e) => window.addEventListener(e, start, { passive: true }));
+    start();
     return cleanup;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
