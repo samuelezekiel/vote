@@ -21,6 +21,7 @@ const proofLinks: Record<string, string> = {
   Axile: "https://axile.ng",
   "GDG OAU": "https://gdgoau.com",
   "AWS SBG OAU": "https://awssbgoau.app",
+  "samkiel.dev community": "https://chat.whatsapp.com/IqrTRX851Wu9bbb5X1PbO7",
 };
 const proof = [
   ["NACOS OAU website", "I lead the backend team behind the current NACOS OAU website. The one you already use."],
@@ -28,7 +29,7 @@ const proof = [
   ["Axile", "I build the frontend for a live event ticketing platform. Real users, real deadlines."],
   ["GDG OAU", "I run community for GDG OAU, the developer community here in OAU."],
   ["AWS SBG OAU", "Co-leading the AWS student builder community here in OAU."],
-  ["samkiel.dev community", "I run a WhatsApp community of over 1,700 developers. 1,784 followers on my channel, 477 members in the group chat. Tech, hacks, humour, and help when you are stuck."],
+  ["samkiel.dev community", "I run a WhatsApp community of 1.7k+ developers on my channel, plus 477 members in the group chat. Tech, hacks, humour, and help when you are stuck."],
   ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. I also co-founded D3V++ for developers in this faculty."],
 ];
 
