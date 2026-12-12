@@ -98,6 +98,29 @@ export default function Home() {
     setSound(next);
   };
 
+  // soft click on every button and link, Tekcify style
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("button, a")) return;
+      const a = audioRef.current;
+      if (!a || a.ctx.state !== "running") return;
+      const ctx = a.ctx;
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.07);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.1);
+    };
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
+  }, []);
+
   // typing clicks while scrolling through the manifesto, Tekcify style
   useEffect(() => {
     let last = 0;
@@ -377,7 +400,6 @@ export default function Home() {
 
       <footer>
         <p>samkiel for Software Director, NACOS OAU · vote.samkiel.dev</p>
-        <p className="fine">Campaign website. Not an official NACOS or OAU page.</p>
         <div className="footer-word" aria-hidden="true">samkiel</div>
       </footer>
     </>
