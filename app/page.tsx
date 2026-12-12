@@ -296,7 +296,7 @@ export default function Home() {
           <a href="#roadmap">100 days</a>
           <a href="#join">join</a>
         </nav>
-        <a className="wa-icon" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer" aria-label="Join the WhatsApp group">
+        <a className="wa-icon" href="https://chat.whatsapp.com/BP6DWxAN9TGDqnXeLGRpGH" target="_blank" rel="noreferrer" aria-label="Join the WhatsApp group">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
         </a>
         <button className="sound" onClick={toggleSound} aria-pressed={sound} aria-label="Toggle ambient music">
@@ -318,7 +318,7 @@ export default function Home() {
           <h1>samkiel<span>.</span></h1>
           <p className="hero-role">for Software Director, NACOS OAU. I build software for this faculty already. Now I want to do it properly, for everybody.</p>
           <div className="hero-cta">
-            <a className="btn" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer">join the WhatsApp group</a>
+            <a className="btn" href="https://chat.whatsapp.com/BP6DWxAN9TGDqnXeLGRpGH" target="_blank" rel="noreferrer">join the WhatsApp group</a>
             <a className="btn ghost" href="#manifesto">read the manifesto</a>
           </div>
           <div className="hero-stats">
@@ -396,7 +396,7 @@ export default function Home() {
           <h2 className="reveal-words">deploy samkiel.</h2>
           <p>Vote samkiel for Software Director, NACOS OAU. Election date is not announced yet, expected December 2026. Join the group so you do not miss anything.</p>
           <div className="cta">
-            <a className="btn" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2">join the WhatsApp group</a>
+            <a className="btn" href="https://chat.whatsapp.com/BP6DWxAN9TGDqnXeLGRpGH">join the WhatsApp group</a>
             <a className="btn ghost" href="mailto:hello@samkiel.dev">hello@samkiel.dev</a>
             <a className="btn ghost" href="https://samkiel.dev">samkiel.dev</a>
           </div>
@@ -405,7 +405,7 @@ export default function Home() {
 
       {joinBarOpen && (
         <div className="sticky-join">
-          <a href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer"><span>join the campaign GC</span><strong>join</strong></a>
+          <a href="https://chat.whatsapp.com/BP6DWxAN9TGDqnXeLGRpGH" target="_blank" rel="noreferrer"><span>join the campaign GC</span><strong>join</strong></a>
           <button className="sticky-join-x" onClick={() => setJoinBarOpen(false)} aria-label="Dismiss join bar">×</button>
         </div>
       )}
