@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "samkiel for Software Director, NACOS OAU",
     description: "Software with intention. Built by a builder. Vote samkiel.",
-    images: ["/samkiel.svg"],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel for Software Director, NACOS OAU" }],
   },
   openGraph: {
     title: "samkiel for Software Director, NACOS OAU",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: "https://vote.samkiel.dev",
     siteName: "Vote samkiel",
     type: "website",
-    images: ["/samkiel.svg"],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel for Software Director, NACOS OAU" }],
   },
 };
 
