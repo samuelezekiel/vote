@@ -7,12 +7,12 @@ import Lenis from "lenis";
 import { AUTUMN, CLICK } from "./audio-data";
 
 const manifesto = [
-  ["01", "a NACOS platform that works", "One reliable place for announcements, events and student resources. Fast pages, clear information, fewer broken links. Where dues or results need executive approval, I will push for it openly and publish the status."],
-  ["02", "build in public, learn by shipping", "Open project teams for Nacosites. Real repos, real reviews, real deployments. Beginners get tasks they can finish. Experienced builders get ownership."],
-  ["03", "skills that get you hired", "Practical sessions on Git, APIs, databases, deployment, portfolios and interviews. Less theory for theory sake. More proof of work."],
-  ["04", "support for every level", "Study resources, past questions, course help channels and mentorship pairing across departments and levels, so nobody has to figure faculty out alone."],
-  ["05", "a transparent software office", "Publish what we are building, what shipped, and what is next. Students should see progress, not hear promises."],
-  ["06", "opportunities, brought closer", "Hackathons, internships, fellowships and community events, tracked in one place with deadlines students can actually meet."],
+  ["01", "a NACOS platform that works", "You should not need three group chats to find one announcement. I will keep our platform fast, clear and working. If something needs executive approval first, I will say so plainly and show you where it stands."],
+  ["02", "build in public, learn by shipping", "I learned by building real things, not by watching tutorials alone. Join a team, pick a task, ship it, get reviewed. If you are new, you start small. If you are experienced, you own something real."],
+  ["03", "skills that get you hired", "Git, APIs, databases, deployment, portfolios, interviews. The things companies actually ask for. We practise them properly, not just talk about them in a hall."],
+  ["04", "support for every level", "Past questions, study resources and people you can actually ask when a course is stressing you. 100 level or final year, nobody should be figuring this faculty out alone."],
+  ["05", "a transparent software office", "You will see what we are building, what has shipped and what is still pending. No long stories. If we miss something, we say it and fix it."],
+  ["06", "opportunities, brought closer", "Internships, hackathons and fellowships pass people by because nobody saw them in time. I will track them in one place, with deadlines clear enough for you to act on."],
 ];
 
 const proofLinks: Record<string, string> = {
@@ -23,24 +23,24 @@ const proofLinks: Record<string, string> = {
   "AWS SBG OAU": "https://awssbgoau.app",
 };
 const proof = [
-  ["NACOS OAU website", "Backend team lead on the current NACOS OAU website."],
-  ["SAMKIEL", "Founder of SAMKIEL Technologies. Studio products include Zox, a WhatsApp AI assistant."],
-  ["Axile", "Lead Frontend Engineer at Axile, a live event ticketing platform."],
-  ["GDG OAU", "Lead community manager for the OAU developer community."],
-  ["AWS SBG OAU", "Co-Lead of the AWS Student Builder Group at OAU."],
-  ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. Co-founder of D3V++, a developer community at OAU."],
+  ["NACOS OAU website", "I lead the backend team behind the current NACOS OAU website. The one you already use."],
+  ["SAMKIEL", "My own company, started in 2023. Zox, our WhatsApp AI assistant, came out of the studio."],
+  ["Axile", "I build the frontend for a live event ticketing platform. Real users, real deadlines."],
+  ["GDG OAU", "I run community for GDG OAU and grew the channel past 600 members in about four weeks."],
+  ["AWS SBG OAU", "Co-leading the AWS student builder community here in OAU."],
+  ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. I also co-founded D3V++ for developers in this faculty."],
 ];
 
 const roadmap = [
-  ["days 1 to 30", "Audit NACOS software and channels. Fix the urgent issues. Publish the software roadmap and open team applications."],
-  ["days 31 to 60", "Ship the first student tools and resource hub. Start build teams and practical skill sessions."],
-  ["days 61 to 100", "Launch the opportunities board, mentorship pairing and a public progress report to Nacosites."],
+  ["days 1 to 30", "I check everything we have, fix what is urgent, then publish the plan openly. Team applications open in this window too."],
+  ["days 31 to 60", "First tools go live. Resource hub, build teams and the first practical sessions start."],
+  ["days 61 to 100", "Opportunities board and mentorship pairing go live. Then I publish a plain report of what we did in 100 days."],
 ];
 
 const faqs = [
-  ["When is the election?", "The date is not announced yet. It is expected in December 2026. This page will update when NACOS announces it."],
-  ["Why samkiel?", "I already lead the backend team of the current NACOS OAU website. I am not coming to learn the job. I am coming to ship."],
-  ["How do I join the team?", "Send a mail to hello@samkiel.dev with what you build or want to learn. Beginners are welcome."],
+  ["When is the election?", "NACOS has not announced it yet. We expect it in December 2026. Once it is official, this page will say so."],
+  ["Why samkiel?", "Because I already do this work here. I lead the backend team of our current website. I am not coming to learn the job. I am coming to ship."],
+  ["How do I join the team?", "Join the WhatsApp group below, or mail hello@samkiel.dev and tell me what you build or want to learn. Beginners are welcome, seriously."],
 ];
 
 export default function Home() {
@@ -117,7 +117,7 @@ export default function Home() {
     const click = () => {
       if (!musicRef.current || musicRef.current.paused) return;
       const tick = new Audio(CLICK);
-      tick.volume = 0.25;
+      tick.volume = 0.18;
       tick.play().catch(() => {});
       return;
     };
@@ -129,7 +129,7 @@ export default function Home() {
       const dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
       const now = performance.now();
-      if (inView && dy > 4 && now - last > 70) {
+      if (inView && dy > 16 && now - last > 190) {
         last = now;
         click();
       }
@@ -310,7 +310,7 @@ export default function Home() {
             <img className="hero-portrait" src="/samkiel-cutout.svg" alt="samkiel, campaign portrait" />
           </div>
           <h1>samkiel<span>.</span></h1>
-          <p className="hero-role">for Software Director, NACOS OAU. Software with intention, built by a builder.</p>
+          <p className="hero-role">for Software Director, NACOS OAU. I build software for this faculty already. Now I want to do it properly, for everybody.</p>
           <div className="hero-stats">
             <div><strong>300</strong><small>level, Software Engineering</small></div>
             
@@ -328,7 +328,7 @@ export default function Home() {
 
         <section id="manifesto" className="section">
           <p className="label">the manifesto</p>
-          <h2 className="reveal-words">Six commitments. Built with Nacosites, shipped in public.</h2>
+          <h2 className="reveal-words">Six things I am promising you. No long talk.</h2>
           <div className="stack">
             {manifesto.map(([num, title, body]) => (
               <article className="stack-card" key={num}>
@@ -342,7 +342,7 @@ export default function Home() {
 
         <section id="proof" className="section">
           <p className="label">proof of work</p>
-          <h2 className="reveal-words">Not coming to learn the job. Coming to ship.</h2>
+          <h2 className="reveal-words">I am not coming to learn the job. I am coming to ship.</h2>
           <div className="flip-grid">
             {proof.map(([title, body]) => (
               <article className="flip-card" key={title}>
@@ -358,7 +358,7 @@ export default function Home() {
 
         <section id="roadmap" className="section roadmap">
           <p className="label">first 100 days</p>
-          <h2 className="reveal-words">What happens after the vote.</h2>
+          <h2 className="reveal-words">If you vote me in, here is my first 100 days.</h2>
           <div className="road">
             <div className="road-line"><div className="road-line-fill" /></div>
             {roadmap.map(([title, body]) => (
@@ -383,7 +383,7 @@ export default function Home() {
 
         <section id="join" className="join">
           <h2 className="reveal-words">deploy samkiel.</h2>
-          <p>Vote samkiel for Software Director, NACOS OAU. Election date to be announced, expected December 2026.</p>
+          <p>Vote samkiel for Software Director, NACOS OAU. Election date is not announced yet, expected December 2026. Join the group so you do not miss anything.</p>
           <div className="cta">
             <a className="btn" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2">join the WhatsApp group</a>
             <a className="btn ghost" href="mailto:hello@samkiel.dev">hello@samkiel.dev</a>
