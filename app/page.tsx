@@ -297,7 +297,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-silhouette" src="/silhouette.svg" alt="" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero-portrait" src="/samkiel.svg" alt="samkiel, campaign portrait" />
+            <img className="hero-portrait" src="/samkiel-cutout.svg" alt="samkiel, campaign portrait" />
           </div>
           <h1>samkiel<span>.</span></h1>
           <p className="hero-role">for Software Director, NACOS OAU. Software with intention, built by a builder.</p>
