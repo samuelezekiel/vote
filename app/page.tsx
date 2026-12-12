@@ -98,6 +98,45 @@ export default function Home() {
     setSound(next);
   };
 
+  // typing clicks while scrolling through the manifesto, Tekcify style
+  useEffect(() => {
+    let last = 0;
+    let lastY = window.scrollY;
+    const click = () => {
+      const a = audioRef.current;
+      if (!a || a.ctx.state !== "running") return;
+      const ctx = a.ctx;
+      const dur = 0.03;
+      const buffer = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 1800;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.12;
+      src.connect(filter).connect(gain).connect(ctx.destination);
+      src.start();
+    };
+    const onScroll = () => {
+      const el = document.getElementById("manifesto");
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.8 && rect.bottom > window.innerHeight * 0.2;
+      const dy = Math.abs(window.scrollY - lastY);
+      lastY = window.scrollY;
+      const now = performance.now();
+      if (inView && dy > 4 && now - last > 70) {
+        last = now;
+        click();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // autoplay ambient song: browsers block unmuted autoplay, so keep
   // trying on every interaction until the audio context is running
   useEffect(() => {
@@ -260,8 +299,7 @@ export default function Home() {
           <p className="hero-role">for Software Director, NACOS OAU. Software with intention, built by a builder.</p>
           <div className="hero-stats">
             <div><strong>300</strong><small>level, Software Engineering</small></div>
-            <div><strong>467</strong><small>Zox users on WhatsApp</small></div>
-            <div><strong>600+</strong><small>GDG OAU channel members</small></div>
+            
           </div>
           <p className="scroll-hint">scroll</p>
         </section>
