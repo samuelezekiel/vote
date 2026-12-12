@@ -46,6 +46,7 @@ const faqs = [
 export default function Home() {
   const [sound, setSound] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [joinBarOpen, setJoinBarOpen] = useState(true);
   const audioRef = useRef<{ ctx: AudioContext; gain: GainNode } | null>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
 
@@ -396,7 +397,12 @@ export default function Home() {
         </section>
       </main>
 
-      <a className="sticky-join" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer"><span>join the campaign GC</span><strong>join</strong></a>
+      {joinBarOpen && (
+        <div className="sticky-join">
+          <a href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer"><span>join the campaign GC</span><strong>join</strong></a>
+          <button className="sticky-join-x" onClick={() => setJoinBarOpen(false)} aria-label="Dismiss join bar">×</button>
+        </div>
+      )}
       <footer>
         <p>samkiel for Software Director, NACOS OAU · vote.samkiel.dev</p>
         <div className="footer-word" aria-hidden="true">samkiel</div>
