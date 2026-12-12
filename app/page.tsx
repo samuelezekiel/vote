@@ -321,7 +321,7 @@ export default function Home() {
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {Array.from({ length: 8 }).map((_, i) => (
-              <span key={i}>software with intention · built by a builder · anticiwait · </span>
+              <span key={i}>software with intention · built by a builder · </span>
             ))}
           </div>
         </div>
