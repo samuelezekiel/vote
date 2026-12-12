@@ -74,6 +74,24 @@ export default function Home() {
     setSound(next);
   };
 
+  // autoplay ambient song: browsers block unmuted autoplay, so start on
+  // load attempt and on the first interaction of any kind
+  useEffect(() => {
+    const start = () => { if (!audioRef.current) toggleSound(); cleanup(); };
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("keydown", start);
+      window.removeEventListener("scroll", start);
+    };
+    window.addEventListener("pointerdown", start);
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("keydown", start);
+    window.addEventListener("scroll", start, { passive: true });
+    return cleanup;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
