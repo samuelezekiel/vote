@@ -285,7 +285,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/nacos.svg" alt="" />
           </span>
-          <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span><span className="brand-samkiel"><span className="brand-full">samkiel</span><span className="brand-short">s.</span></span>
+          <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span><span className="brand-samkiel">samkiel</span>
         </a>
         <nav className={menuOpen ? "open" : ""} onClick={() => setMenuOpen(false)}>
           <a href="#manifesto">manifesto</a>
