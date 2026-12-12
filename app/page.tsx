@@ -293,7 +293,6 @@ export default function Home() {
           <a href="#roadmap">100 days</a>
           <a href="#join">join</a>
         </nav>
-        <a className="header-join" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer">join GC</a>
         <button className={menuOpen ? "menu-btn open" : "menu-btn"} onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation menu" aria-expanded={menuOpen}><span className="lines"><i /><i /></span></button>
         <button className="sound" onClick={toggleSound} aria-pressed={sound} aria-label="Toggle ambient music">
           <span className={sound ? "bars on" : "bars"}><i /><i /><i /><i /></span>
