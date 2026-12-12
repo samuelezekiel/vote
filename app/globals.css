@@ -185,3 +185,31 @@ body.header-compact .brand-samkiel{font-size:17px}
 
 /* ANTICIWAIT static behind neck like flyer, no slide */
 .hero-anticiwait{top:26%;font-size:clamp(44px,11.5vw,128px)}
+
+/* Zox-style folding pill header, scroll scrubbed */
+:root{--fold:0}
+header{
+  left:50%;right:auto;transform:translateX(-50%);
+  width:calc(min(1180px,96vw) - var(--fold) * min(520px,38vw));
+  top:calc(var(--fold) * 12px);
+  padding:calc(14px - var(--fold) * 6px) calc(22px - var(--fold) * 10px);
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,calc(var(--fold) * .14));
+  background:rgba(16,16,16,calc(var(--fold) * .88));
+  box-shadow:0 calc(var(--fold) * 18px) calc(var(--fold) * 44px) rgba(0,0,0,calc(var(--fold) * .45));
+  backdrop-filter:blur(16px);
+  gap:calc(26px - var(--fold) * 12px);
+}
+header nav{position:static;transform:none;margin-left:auto;gap:calc(26px - var(--fold) * 10px)}
+.brand{border-color:rgba(255,255,255,calc(.18 - var(--fold) * .18));background:rgba(20,20,20,calc(.72 - var(--fold) * .72));padding:calc(10px - var(--fold) * 3px) calc(20px - var(--fold) * 8px) calc(10px - var(--fold) * 3px) calc(10px - var(--fold) * 3px);transform:none}
+.brand-names{max-width:calc((1 - var(--fold)) * 340px);opacity:calc(1 - var(--fold) * 1.6);padding-left:calc((1 - var(--fold)) * 12px)}
+.brand-samkiel{position:relative}
+.brand-full{opacity:calc(1 - var(--fold) * 1.8)}
+.brand-short{position:absolute;left:14px;top:0;opacity:calc(var(--fold) * 1.8 - .8)}
+body.header-compact .brand{transform:none}
+body.header-compact .brand-names{max-width:calc((1 - var(--fold)) * 340px);opacity:calc(1 - var(--fold) * 1.6)}
+@media(max-width:820px){
+  header{width:calc(96vw - var(--fold) * 10vw)}
+  header nav{display:none}
+  header nav.open{display:flex}
+}

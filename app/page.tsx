@@ -250,6 +250,8 @@ export default function Home() {
     const onScroll = () => {
       const y = window.scrollY;
       document.body.classList.toggle("header-compact", y > 90);
+      const fold = Math.min(1, Math.max(0, (y - 60) / 240));
+      document.documentElement.style.setProperty("--fold", String(fold));
       lastY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -283,7 +285,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/nacos.svg" alt="" />
           </span>
-          <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span><span className="brand-samkiel">samkiel</span>
+          <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span><span className="brand-samkiel"><span className="brand-full">samkiel</span><span className="brand-short">s.</span></span>
         </a>
         <nav className={menuOpen ? "open" : ""} onClick={() => setMenuOpen(false)}>
           <a href="#manifesto">manifesto</a>
