@@ -341,6 +341,9 @@ export default function Home() {
               <article className="flip-card" key={title}>
                 <h3>{title}</h3>
                 <p>{body}</p>
+                {title === "NACOS OAU website" && (
+                  <a className="live-btn" href="https://nacos.oauife.edu.ng" target="_blank" rel="noreferrer">see live site ↗</a>
+                )}
               </article>
             ))}
           </div>

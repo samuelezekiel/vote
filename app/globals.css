@@ -165,3 +165,6 @@ header nav{position:absolute;left:50%;transform:translateX(-50%);margin-left:0}
     transform:none;z-index:1;margin:0;
   }
 }
+
+.live-btn{display:inline-block;margin-top:14px;padding:7px 14px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-family:var(--font-jetbrains-mono),monospace;font-size:13px;font-weight:700}
+.live-btn:hover{background:var(--accent);color:#fff}
