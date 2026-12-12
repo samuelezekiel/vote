@@ -187,8 +187,7 @@ export default function Home() {
       gsap.timeline({
         scrollTrigger: { trigger: ".hero", start: "top top", end: "+=140%", scrub: 1, pin: true },
       })
-        .fromTo(".hero-anticiwait", { xPercent: -74, opacity: 1 }, { xPercent: -26, opacity: 1, ease: "none" }, 0)
-        .to(".hero-silhouette, .hero-code", { opacity: 0, scale: 1.06, ease: "none" }, 0.15)
+                .to(".hero-silhouette, .hero-code", { opacity: 0, scale: 1.06, ease: "none" }, 0.15)
         .fromTo(".hero-portrait", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", ease: "none" }, 0.15)
         .fromTo(".hero-role", { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: "none" }, 0.55)
         .fromTo(".hero-stats div", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, ease: "none" }, 0.7);
