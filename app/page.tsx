@@ -81,6 +81,7 @@ export default function Home() {
     }
     audioRef.current.ctx.resume();
     const music = musicRef.current;
+    music.muted = false;
     if (music.paused) {
       music.play().then(() => setSound(true)).catch(() => setSound(false));
     } else {
@@ -130,14 +131,33 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // autoplay: browsers block sound until first interaction, so start
-  // the song on the first tap, click, scroll or key press anywhere
+  // autoplay: start muted on load (allowed everywhere), unmute and
+  // resume on the first gesture. Mobile needs touchend or pointerup.
   useEffect(() => {
-    const events = ["pointerdown", "touchstart", "keydown", "wheel", "click"] as const;
+    if (!musicRef.current) {
+      const music = new Audio(AUTUMN);
+      music.loop = true;
+      music.volume = 0.55;
+      music.muted = true;
+      musicRef.current = music;
+      music.play().catch(() => {});
+    }
+    const events = ["pointerdown", "pointerup", "touchstart", "touchend", "keydown", "wheel", "click"] as const;
     const cleanup = () => events.forEach((e) => window.removeEventListener(e, start));
     const start = () => {
-      if (!musicRef.current || musicRef.current.paused) toggleSound();
-      if (musicRef.current && !musicRef.current.paused) cleanup();
+      const music = musicRef.current;
+      if (!music) return;
+      music.muted = false;
+      if (music.paused) music.play().then(() => setSound(true)).catch(() => {});
+      else setSound(true);
+      if (!audioRef.current) {
+        const ctx = new AudioContext();
+        const gain = ctx.createGain();
+        gain.connect(ctx.destination);
+        audioRef.current = { ctx, gain };
+      }
+      audioRef.current.ctx.resume();
+      cleanup();
     };
     events.forEach((e) => window.addEventListener(e, start, { passive: true }));
     return cleanup;
@@ -263,7 +283,7 @@ export default function Home() {
           <a href="#roadmap">100 days</a>
           <a href="#join">join</a>
         </nav>
-        <button className="menu-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation menu" aria-expanded={menuOpen}>☰</button>
+        <button className={menuOpen ? "menu-btn open" : "menu-btn"} onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation menu" aria-expanded={menuOpen}><span className="lines"><i /><i /></span></button>
         <button className="sound" onClick={toggleSound} aria-pressed={sound} aria-label="Toggle ambient music">
           <span className={sound ? "bars on" : "bars"}><i /><i /><i /><i /></span>
         </button>
