@@ -293,3 +293,5 @@ header .sound{margin-left:0}
   .hero-stats strong{font-size:34px}
   .hero-stats small{max-width:130px}
 }
+
+.marquee-track em{font-style:normal;opacity:.55;margin:0 6px}

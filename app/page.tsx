@@ -331,7 +331,7 @@ export default function Home() {
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {Array.from({ length: 8 }).map((_, i) => (
-              <span key={i}>software with intention · built by a builder · </span>
+              <span key={i}>vote samkiel <em>{"</>"}</em> join the GC <em>{"</>"}</em> for every Nacosite <em>{"</>"}</em> </span>
             ))}
           </div>
         </div>
