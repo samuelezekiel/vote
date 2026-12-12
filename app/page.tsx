@@ -293,6 +293,7 @@ export default function Home() {
           <a href="#roadmap">100 days</a>
           <a href="#join">join</a>
         </nav>
+        <a className="header-join" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer">join GC</a>
         <button className={menuOpen ? "menu-btn open" : "menu-btn"} onClick={() => setMenuOpen(!menuOpen)} aria-label="Open navigation menu" aria-expanded={menuOpen}><span className="lines"><i /><i /></span></button>
         <button className="sound" onClick={toggleSound} aria-pressed={sound} aria-label="Toggle ambient music">
           <span className={sound ? "bars on" : "bars"}><i /><i /><i /><i /></span>
@@ -311,6 +312,10 @@ export default function Home() {
           </div>
           <h1>samkiel<span>.</span></h1>
           <p className="hero-role">for Software Director, NACOS OAU. I build software for this faculty already. Now I want to do it properly, for everybody.</p>
+          <div className="hero-cta">
+            <a className="btn" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer">join the WhatsApp group</a>
+            <a className="btn ghost" href="#manifesto">read the manifesto</a>
+          </div>
           <div className="hero-stats">
             <div><strong>300</strong><small>level, Software Engineering</small></div>
             
@@ -392,6 +397,7 @@ export default function Home() {
         </section>
       </main>
 
+      <a className="sticky-join" href="https://chat.whatsapp.com/JSmn9sLiuRgEnB6mgd0lyi?s=cl&p=i&iam=2" target="_blank" rel="noreferrer"><span>join the campaign GC</span><strong>join</strong></a>
       <footer>
         <p>samkiel for Software Director, NACOS OAU · vote.samkiel.dev</p>
         <div className="footer-word" aria-hidden="true">samkiel</div>
