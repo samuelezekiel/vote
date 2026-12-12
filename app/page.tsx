@@ -17,9 +17,9 @@ const manifesto = [
 
 const proof = [
   ["NACOS OAU website", "Backend team lead on the current NACOS OAU website."],
-  ["SAMKIEL", "Founder of SAMKIEL Technologies. Studio products include Zox, a WhatsApp AI assistant with 467 users."],
+  ["SAMKIEL", "Founder of SAMKIEL Technologies. Studio products include Zox, a WhatsApp AI assistant."],
   ["Axile", "Lead Frontend Engineer at Axile, a live event ticketing platform."],
-  ["GDG OAU", "Lead community manager. The channel passed 600 members in about four weeks."],
+  ["GDG OAU", "Lead community manager for the OAU developer community."],
   ["AWS SBG OAU", "Co-Lead of the AWS Student Builder Group at OAU."],
   ["Cowrywise OAU + D3V++", "Former Tech Lead at Cowrywise OAU. Co-founder of D3V++, a developer community at OAU."],
 ];
