@@ -277,7 +277,7 @@ export default function Home() {
           <img src="/nacos.svg" alt="Nigeria Association of Computing Students" />
           <span>samkiel</span>
         </a>
-        <nav className={menuOpen ? "open" : ""}>
+        <nav className={menuOpen ? "open" : ""} onClick={() => setMenuOpen(false)}>
           <a href="#manifesto">manifesto</a>
           <a href="#proof">proof</a>
           <a href="#roadmap">100 days</a>
