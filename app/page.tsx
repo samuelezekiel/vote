@@ -15,6 +15,13 @@ const manifesto = [
   ["06", "opportunities, brought closer", "Hackathons, internships, fellowships and community events, tracked in one place with deadlines students can actually meet."],
 ];
 
+const proofLinks: Record<string, string> = {
+  "NACOS OAU website": "https://nacos.oauife.edu.ng",
+  SAMKIEL: "https://samkiel.tech",
+  Axile: "https://axile.ng",
+  "GDG OAU": "https://gdgoau.com",
+  "AWS SBG OAU": "https://awssbgoau.app",
+};
 const proof = [
   ["NACOS OAU website", "Backend team lead on the current NACOS OAU website."],
   ["SAMKIEL", "Founder of SAMKIEL Technologies. Studio products include Zox, a WhatsApp AI assistant."],
@@ -340,8 +347,8 @@ export default function Home() {
               <article className="flip-card" key={title}>
                 <h3>{title}</h3>
                 <p>{body}</p>
-                {title === "NACOS OAU website" && (
-                  <a className="live-btn" href="https://nacos.oauife.edu.ng" target="_blank" rel="noreferrer">see live site ↗</a>
+                {proofLinks[title] && (
+                  <a className="live-btn" href={proofLinks[title]} target="_blank" rel="noreferrer">see live site ↗</a>
                 )}
               </article>
             ))}
