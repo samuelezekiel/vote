@@ -127,3 +127,24 @@ header nav{position:absolute;left:50%;transform:translateX(-50%);margin-left:0}
   header nav{left:auto;transform:none}
   header nav.open{left:auto}
 }
+
+/* Tekcify-style full screen mobile menu */
+@media(max-width:820px){
+  header nav.open{
+    position:fixed;inset:0;top:0;right:0;left:0;transform:none;
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    gap:8px;padding:96px 32px 48px;border:none;border-radius:0;
+    background:rgba(10,10,10,.97);backdrop-filter:blur(18px);z-index:-1;
+    animation:menuIn .45s cubic-bezier(.22,1,.36,1);
+  }
+  header nav.open a{
+    font-family:var(--font-bricolage);font-weight:800;font-size:44px;line-height:1.15;
+    color:var(--text);animation:menuLink .5s cubic-bezier(.22,1,.36,1) both;
+  }
+  header nav.open a:nth-child(2){animation-delay:.06s}
+  header nav.open a:nth-child(3){animation-delay:.12s}
+  header nav.open a:nth-child(4){animation-delay:.18s}
+  header nav.open a:active{color:var(--accent)}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes menuLink{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
