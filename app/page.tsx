@@ -40,7 +40,7 @@ const roadmap = [
 ];
 
 const faqs = [
-  ["When is the election?", "NACOS has not announced it yet. We expect it in December 2026. Once it is official, this page will say so."],
+  ["When is the election?", "Friday, 18 December 2026. Screening is Wednesday 16 December, manifesto and debate Thursday 17 December. Vote samkiel for Software Director."],
   ["Why samkiel?", "Because I already do this work here. I lead the backend team of our current website. I am not coming to learn the job. I am coming to ship."],
   ["How do I join the team?", "Join the WhatsApp group below, or mail hello@samkiel.dev and tell me what you build or want to learn. Beginners are welcome, seriously."],
 ];
@@ -311,7 +311,7 @@ export default function Home() {
           <div className="hero-stage">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-silhouette" src="/silhouette.svg" alt="" />
-            <pre className="hero-code" aria-hidden="true">{"const samkiel = builder();\nwhile (true) { build(); }\n// for every Nacosite\ndeploy(soon);"}</pre>
+            <pre className="hero-code" aria-hidden="true">{"const samkiel = builder();\nwhile (true) { build(); }\n// for every Nacosite\ndeploy(18.12.2026);"}</pre>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-portrait" src="/samkiel-cutout.svg" alt="samkiel, campaign portrait" />
           </div>
@@ -394,7 +394,7 @@ export default function Home() {
 
         <section id="join" className="join">
           <h2 className="reveal-words">deploy samkiel.</h2>
-          <p>Vote samkiel for Software Director, NACOS OAU. Election date is not announced yet, expected December 2026. Join the group so you do not miss anything.</p>
+          <p>Vote samkiel for Software Director, NACOS OAU. Election day is Friday, 18 December 2026. Join the group so you do not miss anything.</p>
           <div className="cta">
             <a className="btn" href="https://chat.whatsapp.com/BP6DWxAN9TGDqnXeLGRpGH">join the WhatsApp group</a>
             <a className="btn ghost" href="mailto:hello@samkiel.dev">hello@samkiel.dev</a>
