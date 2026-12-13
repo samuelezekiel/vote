@@ -7,7 +7,7 @@ import Lenis from "lenis";
 import { AUTUMN, CLICK } from "./audio-data";
 
 const manifesto = [
-  ["01", "a NACOS platform that works", "You should not need three group chats to find one announcement. I will keep our platform fast, clear and working. If something needs executive approval first, I will say so plainly and show you where it stands."],
+  ["01", "the NACOS Innovation Hub, run properly", "The constitution makes the Software Director head of the Innovation Hub and the Software Committee. Training, mentorship, hackathons, real prototypes. I will run the Hub like a product, with programs you can see and join."],
   ["02", "build in public, learn by shipping", "I learned by building real things, not by watching tutorials alone. Join a team, pick a task, ship it, get reviewed. If you are new, you start small. If you are experienced, you own something real."],
   ["03", "skills that get you hired", "Git, APIs, databases, deployment, portfolios, interviews. The things companies actually ask for. We practise them properly, not just talk about them in a hall."],
   ["04", "support for every level", "Past questions, study resources and people you can actually ask when a course is stressing you. 100 level or final year, nobody should be figuring this faculty out alone."],
@@ -27,10 +27,12 @@ const proof = [
   ["NACOS OAU website", "I lead the backend team behind the current NACOS OAU website. The one you already use."],
   ["SAMKIEL", "My own company, started in 2023. Zox, our WhatsApp AI assistant, came out of the studio."],
   ["Axile", "I build the frontend for a live event ticketing platform. Real users, real deadlines."],
-  ["GDG OAU", "I run community for GDG OAU, the developer community here in OAU."],
+  ["GDG OAU", "Lead Community Manager for GDG OAU. 748 followers on the WhatsApp channel and counting."],
   ["AWS SBG OAU", "Co-leading the AWS student builder community here in OAU."],
   ["samkiel.dev community", "I run a WhatsApp community of 1.7k+ developers on my channel, plus 477 members in the group chat. Tech, hacks, humour, and help when you are stuck."],
-  ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU. I also co-founded D3V++ for developers in this faculty."],
+  ["Cowrywise OAU + D3V++", "Tech Lead at Cowrywise OAU, ran a 12-week digital skills curriculum. I also co-founded D3V++ for developers in this faculty."],
+  ["CDSS, Medical Rehabilitation", "I lead the team building CDSS for the Medical Rehabilitation department, OAU. I am the main builder. Still ongoing."],
+  ["CSCON 5.0 + JCI Nigeria", "Built the CSCON 5.0 resources page. First runner-up at the JCI Nigeria hackathon with Voxy."],
 ];
 
 const roadmap = [
@@ -41,6 +43,7 @@ const roadmap = [
 
 const faqs = [
   ["When is the election?", "Friday, 18 December 2026. Screening is Wednesday 16 December, manifesto and debate Thursday 17 December. Vote samkiel for Software Director."],
+  ["Who can vote?", "Every registered NACOS member, all levels including Part 5. Bring your school ID on Friday, 18 December 2026. Secret ballot, simple majority wins."],
   ["Why samkiel?", "Because I already do this work here. I lead the backend team of our current website. I am not coming to learn the job. I am coming to ship."],
   ["How do I join the team?", "Join the WhatsApp group below, or mail hello@samkiel.dev and tell me what you build or want to learn. Beginners are welcome, seriously."],
 ];
