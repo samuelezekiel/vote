@@ -284,9 +284,9 @@ export default function Home() {
         <a className="brand" href="#top" aria-label="samkiel, Obafemi Awolowo University, Nigeria Association of Computing Students">
           <span className="brand-logos">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/oau.svg" alt="" />
+            <img src="/oau-logo.svg" alt="" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/nacos.svg" alt="" />
+            <img src="/nacos-logo.svg" alt="" />
           </span>
           <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span><span className="brand-samkiel">samkiel</span>
         </a>

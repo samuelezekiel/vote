@@ -295,3 +295,58 @@ header .sound{margin-left:0}
 }
 
 .marquee-track em{font-style:normal;opacity:.55;margin:0 6px}
+
+/* mobile header fit: brand and all three buttons visible on small phones */
+@media(max-width:820px){
+  header{left:8px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);padding:6px 8px;gap:6px;box-sizing:border-box}
+  .brand{flex:none;overflow:visible;gap:8px;padding:4px 11px 4px 5px}
+  .brand-names{display:none}
+  .brand-logos{gap:4px;padding:3px 8px}
+  .brand img{height:20px}
+  .brand-logos img:last-child{height:27px;width:27px}
+  .brand-samkiel{font-size:15px;padding-left:8px}
+  .wa-icon,.sound,.menu-btn{width:36px;height:36px;flex:none}
+  .wa-icon svg{width:18px;height:18px}
+  .hero{padding-top:96px}
+  .hero-role{font-size:17px}
+  .section{padding-left:18px;padding-right:18px}
+  .stack-card{padding:26px 22px}
+  .flip-card{padding:24px 22px}
+  .road{padding-left:36px}
+  .join{padding-left:18px;padding-right:18px}
+  .cta .btn{max-width:100%;box-sizing:border-box;text-align:center}
+}
+@media(max-width:400px){
+  header{gap:5px;padding:5px 7px}
+  .brand{gap:7px;padding:4px 10px 4px 5px}
+  .brand-logos{padding:3px 7px}
+  .brand img{height:18px}
+  .brand-logos img:last-child{height:24px;width:24px}
+  .brand-samkiel{font-size:14px;padding-left:7px}
+  .wa-icon,.sound,.menu-btn{width:34px;height:34px}
+  .hero-stage{width:min(320px,90vw)}
+  .hero-stats{gap:24px}
+  .hero-stats strong{font-size:30px}
+  .hero-stats small{max-width:118px;font-size:13px}
+  header nav.open a{font-size:34px}
+}
+@media(max-width:340px){
+  .brand-samkiel{font-size:13px}
+  .wa-icon,.sound,.menu-btn{width:32px;height:32px}
+  .hero h1{font-size:48px}
+  .hero-code{font-size:9.5px}
+}
+
+/* fresh OAU and NACOS logos joined close in the white capsule, like the flyer */
+.brand-logos{gap:7px;padding:5px 13px}
+.brand-logos img{height:30px;width:auto;object-fit:contain;display:block}
+.brand-logos img:last-child{height:34px;width:34px}
+@media(max-width:820px){
+  .brand-logos{gap:5px;padding:3px 9px}
+  .brand-logos img{height:21px}
+  .brand-logos img:last-child{height:27px;width:27px}
+}
+@media(max-width:400px){
+  .brand-logos img{height:19px}
+  .brand-logos img:last-child{height:24px;width:24px}
+}
