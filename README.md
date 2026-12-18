@@ -1,18 +1,5 @@
-# vote
+# NACOS OAU Elections
 
-samkiel for Software Director, NACOS OAU.
+Neutral election-day voting information for NACOS OAU: come vote at the faculty, bring your school ID or portal homepage, and mark your ballot right.
 
-Campaign website for vote.samkiel.dev. Built with Next.js App Router and TypeScript.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-## Deploy
-
-Deploy on Vercel, then point vote.samkiel.dev at the project.
-
-Campaign website. Not an official NACOS or OAU page.
+Campaign-ban branch: no candidate, manifesto, or campaign content.

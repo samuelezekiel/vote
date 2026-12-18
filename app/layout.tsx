@@ -9,25 +9,22 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vote.samkiel.dev"),
-  title: "samkiel for Software Director, NACOS OAU | Vote samkiel",
-  description: "Vote samkiel (Samuel Ezekiel) for Software Director, NACOS OAU, Faculty of Computing, Obafemi Awolowo University. Manifesto, proof of work and first 100 days. Software with intention, built by a builder.",
-  keywords: ["samkiel", "Samuel Ezekiel", "NACOS OAU", "Software Director", "NACOS election", "Obafemi Awolowo University", "Faculty of Computing", "vote samkiel"],
-  authors: [{ name: "Samuel Ezekiel", url: "https://samkiel.dev" }],
-  alternates: { canonical: "https://vote.samkiel.dev" },
+  title: "NACOS OAU Elections | Come Vote at the Faculty",
+  description: "NACOS OAU election day, Friday 18 December 2026 at the Faculty of Computing Science and Engineering, Obafemi Awolowo University. Bring your school ID or portal homepage and vote right.",
+  keywords: ["NACOS OAU", "NACOS election", "Obafemi Awolowo University", "Faculty of Computing", "how to vote"],
   robots: { index: true, follow: true },
   twitter: {
     card: "summary_large_image",
-    title: "samkiel for Software Director, NACOS OAU",
-    description: "Software with intention. Built by a builder. Vote samkiel.",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel for Software Director, NACOS OAU" }],
+    title: "NACOS OAU Elections | Come Vote",
+    description: "Election day is Friday 18 December 2026 at the faculty. Bring your ID and vote right.",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "NACOS OAU elections, come vote at the faculty" }],
   },
   openGraph: {
-    title: "samkiel for Software Director, NACOS OAU",
-    description: "Software with intention. Built by a builder. Vote samkiel for Software Director, NACOS OAU.",
-    url: "https://vote.samkiel.dev",
-    siteName: "Vote samkiel",
+    title: "NACOS OAU Elections | Come Vote",
+    description: "Election day is Friday 18 December 2026 at the faculty. Bring your ID and vote right.",
+    siteName: "NACOS OAU Elections",
     type: "website",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel for Software Director, NACOS OAU" }],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "NACOS OAU elections, come vote at the faculty" }],
   },
 };
 
@@ -35,18 +32,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Samuel Ezekiel",
-          alternateName: "samkiel",
-          url: "https://vote.samkiel.dev",
-          jobTitle: "Software Engineer",
-          affiliation: { "@type": "CollegeOrUniversity", name: "Obafemi Awolowo University" },
-          sameAs: ["https://samkiel.dev", "https://github.com/samkiell"],
-        }) }} />
         {children}
-      <Analytics />
+        <Analytics />
       </body>
     </html>
   );
