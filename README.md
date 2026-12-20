@@ -1,5 +1,5 @@
-# NACOS OAU Elections
+# samkiel, Software Director-elect
 
-Neutral election-day voting information for NACOS OAU: come vote at the faculty, bring your school ID or portal homepage, and mark your ballot right.
+Thank-you site for Samuel Ezekiel (samkiel), elected Software Director of NACOS OAU on Friday, 18 December 2026 with 473 votes to 357.
 
-Campaign-ban branch: no candidate, manifesto, or campaign content.
+Live at https://vote.samkiel.dev

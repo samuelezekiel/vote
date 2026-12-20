@@ -9,22 +9,22 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vote.samkiel.dev"),
-  title: "NACOS OAU Elections | Come Vote at the Faculty",
-  description: "NACOS OAU election day, Friday 18 December 2026 at the Faculty of Computing Science and Engineering, Obafemi Awolowo University. Bring your school ID or portal homepage and vote right.",
-  keywords: ["NACOS OAU", "NACOS election", "Obafemi Awolowo University", "Faculty of Computing", "how to vote"],
+  title: "samkiel | Software Director-elect, NACOS OAU",
+  description: "Thank you, NACOSites. Samuel Ezekiel (samkiel) was elected Software Director of NACOS OAU with 473 votes to 357 on 18 December 2026. Now we build: Innovation Hub, a working NACOS platform, and skills that get students hired.",
+  keywords: ["samkiel", "NACOS OAU", "Software Director", "Obafemi Awolowo University", "Innovation Hub"],
   robots: { index: true, follow: true },
   twitter: {
     card: "summary_large_image",
-    title: "NACOS OAU Elections | Come Vote",
-    description: "Election day is Friday 18 December 2026 at the faculty. Bring your ID and vote right.",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "NACOS OAU elections, come vote at the faculty" }],
+    title: "samkiel | Software Director-elect, NACOS OAU",
+    description: "473 votes to 357. Thank you, NACOSites. Samuel Ezekiel (samkiel) is Software Director-elect of NACOS OAU. Now we build.",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel, Software Director-elect of NACOS OAU, 473 votes to 357" }],
   },
   openGraph: {
-    title: "NACOS OAU Elections | Come Vote",
-    description: "Election day is Friday 18 December 2026 at the faculty. Bring your ID and vote right.",
-    siteName: "NACOS OAU Elections",
+    title: "samkiel | Software Director-elect, NACOS OAU",
+    description: "473 votes to 357. Thank you, NACOSites. Samuel Ezekiel (samkiel) is Software Director-elect of NACOS OAU. Now we build.",
+    siteName: "samkiel, NACOS OAU Software Director-elect",
     type: "website",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "NACOS OAU elections, come vote at the faculty" }],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "samkiel, Software Director-elect of NACOS OAU, 473 votes to 357" }],
   },
 };
 

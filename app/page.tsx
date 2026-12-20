@@ -1,18 +1,17 @@
-const steps = [
-  ["01", "come to the faculty", "Voting is today, Friday 18 December 2026, at the Faculty of Computing Science and Engineering. Come out and vote in person."],
-  ["02", "bring your ID", "Bring your school ID card. No ID card with you? Your student portal homepage on your phone is also accepted."],
-  ["03", "get accredited", "Show your ID, get checked in, and collect your ballot paper. Every registered NACOS member can vote, all levels including Part 5."],
-  ["04", "mark it right", "For each office, put one clear tick or check inside the box beside your choice. Keep the mark inside the box, do not tick two boxes for the same office, and do not write your name on the ballot."],
-  ["05", "fold and drop it", "Fold your ballot paper and drop it in the ballot box yourself. Voting is by secret ballot, nobody should see how you voted."],
-  ["06", "keep it peaceful", "No campaigning at the polling station. Vote, step aside, and let the process run. Results are announced after counting."],
+const commitments = [
+  ["01", "revive the Innovation Hub", "The Hub becomes a practical place to build, not a name in the constitution. Training, mentorships, hackathons and real projects, run openly with the Software Committee."],
+  ["02", "a NACOS platform that works", "The NACOS website and digital notice board should be reliable, useful and kept up to date, so students can find information without stress."],
+  ["03", "build in public, learn by shipping", "Students will learn by building real things and showing their work, including a NACOS blog where students write about what they are learning and building."],
+  ["04", "skills that get students hired", "Workshops and mentorship focused on practical software, AI and cybersecurity skills, portfolios and opportunities with clear deadlines brought closer to students."],
+  ["05", "support every level", "From 100 level finding their feet to final year students preparing for life after school, the software office should be open and useful to every NACOSite."],
+  ["06", "an open software office", "Plans, progress and decisions shared plainly. Collaboration is welcome, and anything that binds the Association goes through the proper constitutional process."],
 ];
 
 const faqs = [
-  ["When is voting?", "Today, Friday 18 December 2026, at the faculty. Come early so accreditation does not rush you."],
-  ["Who can vote?", "Every registered NACOS OAU member, all levels including Part 5."],
-  ["What do I bring?", "Your school ID card, or your student portal homepage open on your phone."],
-  ["How do I avoid a void vote?", "One tick or check, inside one box, for each office. Do not mark two boxes for the same office and do not write anything else on the ballot paper."],
-  ["Is my vote secret?", "Yes. It is a secret ballot. Mark your paper privately, fold it, and drop it in the box."],
+  ["What was the result?", "Samuel Ezekiel (samkiel) won the Software Director election with 473 votes to 357, a margin of 116 votes, in the NACOS OAU election held on Friday, 18 December 2026."],
+  ["What happens next?", "Swearing-in follows the constitutional process. The exact date will be announced by the Electoral Commission, so watch official NACOS channels."],
+  ["What is the first priority?", "Reviving the Innovation Hub and making the NACOS platform work, with the Software Committee, as promised in the manifesto."],
+  ["How can I get involved?", "Watch official NACOS channels for Hub programmes, workshops and calls to join working groups. Builders at every level are welcome."],
 ];
 
 export default function Home() {
@@ -27,22 +26,24 @@ export default function Home() {
             <img src="/nacos-logo.svg" alt="" />
           </span>
           <span className="brand-names"><strong>OBAFEMI AWOLOWO UNIVERSITY</strong><small>NIGERIA ASSOCIATION OF COMPUTING STUDENTS</small></span>
+          <span className="brand-samkiel">samkiel</span>
         </a>
         <nav>
-          <a href="#how">how to vote</a>
+          <a href="#result">result</a>
+          <a href="#next">what next</a>
           <a href="#faq">questions</a>
         </nav>
       </header>
 
       <main id="top">
         <section className="hero">
-          <p className="hero-kicker">&gt; election day</p>
-          <h1>come vote<span>.</span></h1>
-          <p className="hero-role">NACOS OAU elections are today, Friday 18 December 2026, right at the faculty. Bring your school ID, or your portal homepage on your phone, and exercise your franchise.</p>
+          <p className="hero-kicker">&gt; deployed</p>
+          <h1>thank you<span>.</span></h1>
+          <p className="hero-role">NACOSites, you voted, and Samuel Ezekiel (samkiel) is your Software Director-elect. 473 votes to 357. This win belongs to everyone who believed we can build a NACOS that works.</p>
           <div className="hero-stats">
-            <div><strong>today</strong><small>Friday, 18 December 2026</small></div>
-            <div><strong>faculty</strong><small>Faculty of Computing Science and Engineering</small></div>
-            <div><strong>ID</strong><small>school ID card or portal homepage</small></div>
+            <div><strong>473</strong><small>votes for samkiel</small></div>
+            <div><strong>116</strong><small>vote margin</small></div>
+            <div><strong>elect</strong><small>Software Director-elect, NACOS OAU</small></div>
           </div>
           <p className="scroll-hint">scroll</p>
         </section>
@@ -50,16 +51,33 @@ export default function Home() {
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {Array.from({ length: 8 }).map((_, i) => (
-              <span key={i}>come vote <em>{"</>"}</em> bring your ID <em>{"</>"}</em> mark it right <em>{"</>"}</em> </span>
+              <span key={i}>thank you, NACOSites <em>{"</>"}</em> software director-elect <em>{"</>"}</em> now we build <em>{"</>"}</em> </span>
             ))}
           </div>
         </div>
 
-        <section id="how" className="section">
-          <p className="label">how to vote right</p>
-          <h2>Six simple steps. No void votes.</h2>
+        <section id="result" className="section">
+          <p className="label">the result</p>
+          <h2>473 to 357. Deployed to production.</h2>
           <div className="stack">
-            {steps.map(([num, title, body]) => (
+            <article className="stack-card">
+              <span className="stack-num">473</span>
+              <h3>Samuel Ezekiel (samkiel), elected</h3>
+              <p>Software Director, NACOS OAU, elected on Friday, 18 December 2026. Thank you to everyone who came out, voted, shared, prayed, campaigned and believed.</p>
+            </article>
+            <article className="stack-card">
+              <span className="stack-num">116</span>
+              <h3>A clear margin, a clear mandate</h3>
+              <p>The work now is delivery: revive the Innovation Hub, make the NACOS platform work, and help students build skills and products that matter.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="next" className="section">
+          <p className="label">what next</p>
+          <h2>The manifesto becomes the work plan.</h2>
+          <div className="stack">
+            {commitments.map(([num, title, body]) => (
               <article className="stack-card" key={num}>
                 <span className="stack-num">{num}</span>
                 <h3>{title}</h3>
@@ -71,7 +89,7 @@ export default function Home() {
 
         <section id="faq" className="section faq">
           <p className="label">questions, answered plainly</p>
-          <h2>Before you vote.</h2>
+          <h2>After the win.</h2>
           {faqs.map(([q, a]) => (
             <details key={q}>
               <summary>{q}<span>+</span></summary>
@@ -81,14 +99,15 @@ export default function Home() {
         </section>
 
         <section className="join">
-          <h2>your vote counts.</h2>
-          <p>Come to the faculty today, get accredited with your ID, mark one box per office, fold it, and drop it in the box.</p>
+          <h2>now we build.</h2>
+          <p>Thank you, NACOSites. The campaign is over, the work starts now. Builder mode stays on.</p>
         </section>
       </main>
 
       <footer>
-        <p>NACOS OAU elections · Friday, 18 December 2026</p>
-        <div className="footer-word" aria-hidden="true">NACOS</div>
+        <p>Samuel Ezekiel (samkiel) · Software Director-elect, NACOS OAU</p>
+        <p className="fine">Elected Friday, 18 December 2026 · 473 votes to 357</p>
+        <div className="footer-word" aria-hidden="true">samkiel</div>
       </footer>
     </>
   );

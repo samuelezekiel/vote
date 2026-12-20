@@ -21,13 +21,13 @@ export function GET() {
         }}
       >
         <div style={{ fontSize: 34, letterSpacing: 8, color: "#ff4d2e", fontWeight: 700 }}>
-          NACOS OAU ELECTIONS
+          SOFTWARE DIRECTOR-ELECT · NACOS OAU
         </div>
         <div style={{ fontSize: 140, fontWeight: 800, lineHeight: 1, marginTop: 24 }}>
-          come vote.
+          thank you.
         </div>
         <div style={{ fontSize: 40, color: "#b5afa3", marginTop: 28 }}>
-          Friday 18 December 2026 · at the faculty · bring your ID
+          samkiel · 473 votes to 357 · now we build
         </div>
       </div>
     ),
