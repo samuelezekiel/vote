@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { AUTUMN } from './audio-data';
 
 const TARGET_VOLUME = 0.18;
 
@@ -51,11 +52,11 @@ export default function Music() {
 
   return (
     <>
-      <audio ref={ref} loop preload="none" src="/music/drift-phonk.mp3" />
+      <audio ref={ref} loop preload="none" src={AUTUMN} />
       <button
         type="button"
         className="music-pill"
-        aria-label={on ? 'Mute drift phonk music' : 'Play drift phonk music'}
+        aria-label={on ? 'Mute music' : 'Play music'}
         onClick={(e) => {
           e.stopPropagation();
           if (!ref.current) return;
@@ -68,7 +69,6 @@ export default function Music() {
           }
         }}
       >
-        <span className={`bars${on ? ' on' : ''}`} aria-hidden="true"><i /><i /><i /><i /></span>
         {on ? 'music on · mute' : 'music off · play'}
       </button>
     </>
